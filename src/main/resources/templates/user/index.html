@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" class="scroll-smooth">
+<head>
+    <title>KidClothing - Thời Trang Trẻ Em</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-white font-sans text-gray-800 flex flex-col min-h-screen m-0 p-0">
+
+<div class="bg-pink-500 text-white text-sm py-2 font-medium tracking-wide w-full overflow-hidden flex items-center">
+    <marquee behavior="scroll" direction="left" scrollamount="8" class="w-full">
+        <span class="mx-10"><i class="fa-solid fa-gift mr-2"></i> Miễn phí giao hàng toàn quốc cho đơn từ 500.000Đ</span>
+        <span class="mx-10"><i class="fa-solid fa-tags mr-2"></i> Giảm ngay 10% cho thành viên hạng GOLD</span>
+        <span class="mx-10"><i class="fa-solid fa-star mr-2"></i> Hàng mới về: Bộ sưu tập mùa hè cực chất cho bé yêu!</span>
+    </marquee>
+</div>
+
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex justify-between items-center">
+        <a th:href="@{/}" class="text-3xl font-extrabold text-pink-600 flex items-center gap-2 hover:text-pink-700 transition">
+            <i class="fa-solid fa-face-smile-wink text-pink-500"></i> KidClothing
+        </a>
+
+        <form th:action="@{/search}" method="get" class="flex-1 max-w-xl mx-8 relative">
+            <input type="text" name="keyword" class="w-full border-2 border-pink-200 rounded-full pl-5 pr-12 py-2.5 focus:outline-none focus:border-pink-500 transition shadow-sm text-gray-700" placeholder="Ba mẹ muốn tìm đồ gì cho bé yêu?">
+            <button type="submit" class="absolute right-4 top-3 text-pink-400 hover:text-pink-600 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></button>
+        </form>
+
+        <div class="flex items-center space-x-6">
+
+            <div sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="text-gray-500 hover:text-pink-600 flex flex-col items-center transition">
+                    <i class="fa-regular fa-user text-xl mb-1"></i>
+                    <span class="text-xs font-semibold">Đăng nhập</span>
+                </a>
+            </div>
+            <div sec:authorize="isAuthenticated()">
+                <a th:href="@{/profile}" class="text-pink-600 hover:text-pink-800 flex flex-col items-center transition">
+                    <i class="fa-solid fa-circle-user text-xl mb-1"></i>
+                    <span class="text-xs font-bold" th:text="${currentUser.fullName}">User</span>
+                </a>
+            </div>
+
+            <a th:href="@{/cart}" class="text-gray-500 hover:text-pink-600 flex flex-col items-center transition relative">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-2xl mb-1"></i>
+                    <span class="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow border border-white">Giỏ</span>
+                </div>
+                <span class="text-xs font-semibold">Giỏ hàng</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ul class="flex justify-center space-x-8 font-bold text-gray-600 py-3 text-sm uppercase tracking-wider overflow-x-auto">
+            <li><a th:href="@{/}" class="text-pink-600 border-b-2 border-pink-600 pb-1 whitespace-nowrap">Trang Chủ</a></li>
+            <li th:each="cat : ${menuCategories}">
+                <a th:href="@{/category/{id}(id=${cat.id})}" class="hover:text-pink-500 transition whitespace-nowrap" th:text="${cat.name}">Danh mục</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="flex-grow">
+    <div class="w-full bg-pink-50 py-16 flex items-center justify-center mb-10 border-b border-pink-100">
+        <div class="text-center px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-pink-600 mb-4 drop-shadow-sm">Bộ Sưu Tập Bé Yêu Mùa Hè</h1>
+            <p class="text-lg text-pink-700 mb-8 font-medium">Thoáng mát - Mềm mại - An toàn tuyệt đối cho làn da bé</p>
+            <a href="#" class="inline-block bg-pink-500 text-white font-bold py-3 px-10 rounded-full shadow-lg hover:bg-pink-600 transition transform hover:-translate-y-1">Khám Phá Ngay</a>
+        </div>
+    </div>
+
+    <!-- Gắn id="product-list" để làm điểm neo trượt tới -->
+    <div id="product-list" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 mt-8 scroll-mt-24">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-extrabold text-gray-800 uppercase relative inline-block">
+                Hàng Mới Lên Kệ
+                <span class="absolute -bottom-3 left-1/4 w-1/2 h-1.5 bg-pink-400 rounded-full"></span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div th:each="product : ${newProducts}" class="group relative flex flex-col bg-white border-2 border-transparent hover:border-pink-200 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div th:if="${product.isBestSeller}" class="absolute top-3 left-3 bg-red-500 text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full z-10 shadow-sm flex items-center">
+                    <i class="fa-solid fa-star mr-1 text-yellow-300 text-[10px]"></i> HOT
+                </div>
+                <a th:href="@{/product/{id}(id=${product.id})}" class="block relative aspect-square bg-pink-50 overflow-hidden flex items-center justify-center p-6">
+                    <img th:if="${product.image != null and !product.image.isEmpty()}" th:src="${product.image}" class="object-cover w-full h-full group-hover:scale-110 transition duration-700" alt="Sản phẩm">
+                    <div class="absolute inset-0 bg-pink-900 bg-opacity-10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <button class="bg-white text-pink-600 font-bold py-2 px-6 rounded-full shadow-lg hover:bg-pink-500 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Xem Chi Tiết</button>
+                    </div>
+                </a>
+                <div class="p-5 text-center flex-grow flex flex-col justify-between bg-white">
+                    <a th:href="@{/product/{id}(id=${product.id})}" class="text-sm font-bold text-gray-700 hover:text-pink-600 line-clamp-2 mb-2 transition" th:text="${product.name}">Tên SP</a>
+                    
+                    <!-- Điểm đánh giá trung bình -->
+                    <div th:if="${product.averageRating > 0}" class="flex justify-center items-center gap-1 mb-2 mt-auto">
+                        <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                        <span class="text-xs font-bold text-gray-700" th:text="${#numbers.formatDecimal(product.averageRating, 1, 1)}">4.5</span>
+                        <span class="text-[10px] text-gray-400" th:text="'(' + ${#lists.size(product.reviews)} + ')'">(10)</span>
+                    </div>
+                    <div class="text-pink-600 font-extrabold text-lg" th:classappend="${product.averageRating == 0} ? 'mt-auto' : ''" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHU VỰC PHÂN TRANG CHO TRANG CHỦ -->
+    <div th:if="${totalPages > 1}" class="flex flex-col items-center mt-8 mb-12">
+        <div class="text-sm text-gray-500 mb-4 font-medium">
+            Đang hiển thị <span class="font-bold text-pink-600" th:text="${(currentPage - 1) * pageSize + 1}"></span>
+            - <span class="font-bold text-pink-600" th:text="${(currentPage * pageSize) > totalItems ? totalItems : (currentPage * pageSize)}"></span>
+            trong tổng số <span class="font-bold text-pink-600" th:text="${totalItems}"></span> sản phẩm
+        </div>
+        <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+            <a th:href="@{${baseUrl}(page=${currentPage - 1})} + '#product-list'" 
+               th:classappend="${currentPage == 1 ? 'pointer-events-none opacity-50' : ''}" 
+               class="relative inline-flex items-center rounded-l-md px-4 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-pink-50 focus:z-20 transition">
+                <i class="fa-solid fa-chevron-left h-4 w-4"></i>
+            </a>
+            
+            <a th:each="i : ${#numbers.sequence(1, totalPages)}" 
+               th:href="@{${baseUrl}(page=${i})} + '#product-list'" 
+               th:text="${i}" 
+               th:class="${currentPage == i ? 'relative z-10 inline-flex items-center bg-pink-500 px-4 py-2 text-sm font-bold text-white focus:z-20 shadow' : 'relative inline-flex items-center px-4 py-2 text-sm font-bold text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-pink-50 focus:z-20 transition'}">
+            </a>
+
+            <a th:href="@{${baseUrl}(page=${currentPage + 1})} + '#product-list'" 
+               th:classappend="${currentPage == totalPages ? 'pointer-events-none opacity-50' : ''}" 
+               class="relative inline-flex items-center rounded-r-md px-4 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-pink-50 focus:z-20 transition">
+                <i class="fa-solid fa-chevron-right h-4 w-4"></i>
+            </a>
+        </nav>
+    </div>
+</main>
+
+<div th:replace="~{user/fragments :: footer}"></div>
+
+</body>
+</html>

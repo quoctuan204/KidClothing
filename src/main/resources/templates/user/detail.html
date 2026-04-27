@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title th:text="${product.name} + ' - KidClothing'">Chi Tiết Sản Phẩm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-white font-sans text-gray-800 flex flex-col min-h-screen m-0 p-0">
+
+<div class="bg-pink-500 text-white text-sm py-2 font-medium tracking-wide w-full m-0 overflow-hidden flex items-center">
+    <marquee behavior="scroll" direction="left" scrollamount="8" class="w-full">
+        <span class="mx-10"><i class="fa-solid fa-gift mr-2"></i> Miễn phí giao hàng toàn quốc cho đơn từ 500.000Đ</span>
+        <span class="mx-10"><i class="fa-solid fa-tags mr-2"></i> Giảm ngay 10% cho thành viên hạng GOLD</span>
+        <span class="mx-10"><i class="fa-solid fa-star mr-2"></i> Hàng mới về: Bộ sưu tập mùa hè cực chất cho bé yêu!</span>
+    </marquee>
+</div>
+
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex justify-between items-center">
+        <a th:href="@{/}" class="text-3xl font-extrabold text-pink-600 flex items-center gap-2 hover:text-pink-700 transition">
+            <i class="fa-solid fa-face-smile-wink text-pink-500 mr-1"></i> KidClothing
+        </a>
+
+        <form th:action="@{/search}" method="get" class="flex-1 max-w-xl mx-8 relative">
+            <input type="text" name="keyword" class="w-full border-2 border-pink-200 rounded-full pl-5 pr-12 py-2.5 focus:outline-none focus:border-pink-500 transition shadow-sm text-gray-700" placeholder="Ba mẹ muốn tìm đồ gì cho bé yêu?">
+            <button type="submit" class="absolute right-4 top-3 text-pink-400 hover:text-pink-600 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></button>
+        </form>
+
+        <div class="flex items-center space-x-6">
+            <div sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="text-gray-500 hover:text-pink-600 flex flex-col items-center transition">
+                    <i class="fa-regular fa-user text-xl mb-1"></i>
+                    <span class="text-xs font-semibold">Đăng nhập</span>
+                </a>
+            </div>
+            <div sec:authorize="isAuthenticated()">
+                <a th:href="@{/profile}" class="text-pink-600 hover:text-pink-800 flex flex-col items-center transition">
+                    <i class="fa-solid fa-circle-user text-xl mb-1"></i>
+                    <span class="text-xs font-bold" th:text="${currentUser.fullName}">User</span>
+                </a>
+            </div>
+            <a th:href="@{/cart}" class="text-gray-500 hover:text-pink-600 flex flex-col items-center transition relative">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-2xl mb-1"></i>
+                    <span class="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow border border-white">Giỏ</span>
+                </div>
+                <span class="text-xs font-semibold">Giỏ hàng</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ul class="flex justify-center space-x-8 font-bold text-gray-600 py-3 text-sm uppercase tracking-wider overflow-x-auto">
+            <li><a th:href="@{/}" class="hover:text-pink-600 transition whitespace-nowrap text-gray-800">Trang Chủ</a></li>
+            <li th:each="cat : ${menuCategories}">
+                <a th:href="@{/category/{id}(id=${cat.id})}"
+                   class="hover:text-pink-500 transition whitespace-nowrap"
+                   th:classappend="${product.category != null and product.category.id == cat.id} ? 'text-pink-600 border-b-2 border-pink-600 pb-1' : ''"
+                   th:text="${cat.name}">Danh mục</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-16 w-full">
+    <div class="bg-white rounded-3xl shadow-xl border border-pink-100 p-8 flex flex-col md:flex-row gap-10">
+        <div class="md:w-1/2 bg-pink-50 rounded-2xl flex items-center justify-center min-h-[400px] overflow-hidden border border-pink-100 p-4">
+            <img th:if="${product.image != null and !product.image.isEmpty()}" th:src="${product.image}" class="object-cover w-full h-full rounded-xl shadow-sm hover:scale-105 transition duration-500" alt="Sản phẩm">
+            <i th:unless="${product.image != null and !product.image.isEmpty()}" class="fa-solid fa-image text-8xl text-pink-200"></i>
+        </div>
+
+        <div class="md:w-1/2 flex flex-col justify-center w-full">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+                <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider" th:text="${product.category.name}">Danh mục</span>
+                <span th:if="${product.isBestSeller}" class="bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider"><i class="fa-solid fa-star text-yellow-300 mr-1"></i> HOT</span>
+
+                <span th:if="${product.stockQuantity > 0}" class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider border border-green-200" th:text="'Còn ' + ${product.stockQuantity} + ' cái'"></span>
+                <span th:unless="${product.stockQuantity > 0}" class="bg-gray-200 text-gray-600 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Hết hàng</span>
+                
+                <!-- Điểm đánh giá trung bình -->
+                <div th:if="${totalReviews > 0}" class="flex items-center gap-1 bg-yellow-50 px-3 py-1.5 rounded-full border border-yellow-200 ml-auto">
+                    <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                    <span class="font-bold text-yellow-700 text-xs" th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">4.5</span>
+                    <span class="text-yellow-600 text-[10px]" th:text="'(' + ${totalReviews} + ' đánh giá)'">(10 đánh giá)</span>
+                </div>
+            </div>
+
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-4 leading-tight" th:text="${product.name}">Tên sản phẩm</h1>
+
+            <div class="bg-pink-50 rounded-xl p-6 mb-6 border border-pink-100 flex items-center gap-4">
+                <p class="text-rose-500 text-4xl font-black" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></p>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-gray-800 font-bold text-lg mb-3 border-b border-pink-100 pb-2">Mô tả chi tiết bé yêu:</h3>
+                <p class="text-gray-600 leading-relaxed font-medium" th:text="${product.description}"></p>
+            </div>
+
+            <div class="mt-auto">
+                <a th:if="${product.stockQuantity > 0}" th:href="@{/cart/add/{id}(id=${product.id})}" class="block w-full text-center bg-pink-500 hover:bg-pink-600 text-white font-black py-4 rounded-2xl text-lg shadow-lg transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-cart-plus mr-2"></i> THÊM VÀO GIỎ HÀNG
+                </a>
+                <button th:unless="${product.stockQuantity > 0}" disabled class="block w-full text-center bg-gray-300 text-gray-500 font-black py-4 rounded-2xl text-lg cursor-not-allowed">
+                    <i class="fa-solid fa-box-open mr-2"></i> TẠM HẾT HÀNG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHU VỰC ĐÁNH GIÁ SẢN PHẨM (Giao diện tĩnh) -->
+    <div class="mt-12 bg-white rounded-3xl shadow-xl border border-pink-100 p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 border-b border-pink-100 pb-4 gap-4">
+            <h3 class="text-2xl font-black text-gray-800">
+                <i class="fa-solid fa-comments text-pink-500 mr-2"></i> Đánh Giá Sản Phẩm
+            </h3>
+            <div th:if="${totalReviews > 0}" class="text-lg font-bold text-gray-500 flex items-baseline gap-2 bg-pink-50 px-4 py-2 rounded-xl">
+                <span class="text-3xl font-black text-pink-600" th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">4.5</span> / 5 <i class="fa-solid fa-star text-yellow-400 text-xl"></i>
+            </div>
+        </div>
+        
+        <!-- Form viết đánh giá (Chỉ hiện khi đã đăng nhập) -->
+        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 mb-8" sec:authorize="isAuthenticated()">
+            <h4 class="font-bold text-gray-700 mb-3 text-sm uppercase">Viết đánh giá của bạn</h4>
+            <form th:action="@{/review/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <!-- Chọn sao bằng JavaScript -->
+                <div class="flex items-center gap-2 mb-3 text-gray-300 text-xl cursor-pointer" id="star-rating">
+                    <input type="hidden" name="rating" id="rating-val" value="5">
+                    <i class="fa-solid fa-star text-yellow-400" data-val="1"></i>
+                    <i class="fa-solid fa-star text-yellow-400" data-val="2"></i>
+                    <i class="fa-solid fa-star text-yellow-400" data-val="3"></i>
+                    <i class="fa-solid fa-star text-yellow-400" data-val="4"></i>
+                    <i class="fa-solid fa-star text-yellow-400" data-val="5"></i>
+                </div>
+                <textarea name="comment" required class="w-full border-2 border-gray-200 rounded-xl p-3 focus:border-pink-400 outline-none transition text-sm mb-3" rows="3" placeholder="Sản phẩm này chất lượng thế nào? Chia sẻ cho mọi người nhé..."></textarea>
+                <button type="submit" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-lg shadow-sm transition text-sm">Gửi Đánh Giá</button>
+            </form>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 mb-8 text-center" sec:authorize="!isAuthenticated()">
+            <p class="text-gray-600 mb-3">Vui lòng đăng nhập để viết đánh giá cho sản phẩm này.</p>
+            <a th:href="@{/login}" class="inline-block bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-lg shadow-sm transition text-sm">Đăng Nhập</a>
+        </div>
+
+        <!-- Danh sách đánh giá thật từ DB -->
+        <div class="space-y-6">
+            <div th:if="${#lists.isEmpty(reviews)}" class="text-center text-gray-500 italic py-4">Chưa có đánh giá nào cho sản phẩm này. Hãy là người đầu tiên!</div>
+            <div th:each="review : ${reviews}" class="flex gap-4 border-b border-gray-50 pb-6">
+                <img th:src="'https://ui-avatars.com/api/?name=' + ${review.user.fullName} + '&background=random'" class="w-12 h-12 rounded-full shadow-sm flex-shrink-0">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="font-bold text-gray-800 text-sm" th:text="${review.user.fullName}">Tên KH</span>
+                        <div class="text-yellow-400 text-xs">
+                            <i th:each="i : ${#numbers.sequence(1, 5)}" class="fa-solid fa-star" th:classappend="${i <= review.rating ? '' : 'text-gray-300'}"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-2" th:text="${#temporals.format(review.createdAt, 'dd/MM/yyyy HH:mm')}"></p>
+                    <p class="text-gray-600 text-sm" th:text="${review.comment}">Nội dung đánh giá</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHU VỰC SẢN PHẨM LIÊN QUAN -->
+    <div th:if="${not #lists.isEmpty(relatedProducts)}" class="mt-16 mb-8">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-extrabold text-gray-800 uppercase relative inline-block">
+                Ba Mẹ Có Thể Thích
+                <span class="absolute -bottom-3 left-1/4 w-1/2 h-1.5 bg-pink-400 rounded-full"></span>
+            </h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div th:each="related : ${relatedProducts}" class="group relative flex flex-col bg-white border-2 border-transparent hover:border-pink-200 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div th:if="${related.isBestSeller}" class="absolute top-3 left-3 bg-red-500 text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full z-10 shadow-sm flex items-center">
+                    <i class="fa-solid fa-star mr-1 text-yellow-300 text-[10px]"></i> HOT
+                </div>
+                <a th:href="@{/product/{id}(id=${related.id})}" class="block relative aspect-square bg-pink-50 overflow-hidden flex items-center justify-center p-6">
+                    <img th:if="${related.image != null and !related.image.isEmpty()}" th:src="${related.image}" class="object-cover w-full h-full group-hover:scale-110 transition duration-700" alt="Sản phẩm">
+                    <div class="absolute inset-0 bg-pink-900 bg-opacity-10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <button class="bg-white text-pink-600 font-bold py-2 px-6 rounded-full shadow-lg hover:bg-pink-500 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Xem</button>
+                    </div>
+                </a>
+                <div class="p-5 text-center flex-grow flex flex-col justify-between bg-white">
+                    <a th:href="@{/product/{id}(id=${related.id})}" class="text-sm font-bold text-gray-700 hover:text-pink-600 line-clamp-2 mb-2 transition" th:text="${related.name}">Tên SP</a>
+                    <div class="text-pink-600 font-extrabold text-lg mt-auto" th:text="${#numbers.formatDecimal(related.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{user/fragments :: footer}"></div>
+</body>
+</html>

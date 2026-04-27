@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hồ Sơ Của Tôi - KidClothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-white font-sans text-gray-800 flex flex-col min-h-screen m-0 p-0">
+
+<div class="bg-pink-500 text-white text-sm py-2 font-medium tracking-wide w-full m-0 overflow-hidden flex items-center">
+    <marquee behavior="scroll" direction="left" scrollamount="8" class="w-full">
+        <span class="mx-10"><i class="fa-solid fa-gift mr-2"></i> Miễn phí giao hàng toàn quốc cho đơn từ 500.000Đ</span>
+        <span class="mx-10"><i class="fa-solid fa-tags mr-2"></i> Giảm ngay 10% cho thành viên hạng GOLD</span>
+        <span class="mx-10"><i class="fa-solid fa-star mr-2"></i> Hàng mới về: Bộ sưu tập mùa hè cực chất cho bé yêu!</span>
+    </marquee>
+</div>
+
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex justify-between items-center">
+        <a th:href="@{/}" class="text-3xl font-extrabold text-pink-600 flex items-center gap-2 hover:text-pink-700 transition">
+            <i class="fa-solid fa-face-smile-wink text-pink-500 mr-1"></i> KidClothing
+        </a>
+
+        <form th:action="@{/search}" method="get" class="flex-1 max-w-xl mx-8 relative">
+            <input type="text" name="keyword" class="w-full border-2 border-pink-200 rounded-full pl-5 pr-12 py-2.5 focus:outline-none focus:border-pink-500 transition shadow-sm text-gray-700" placeholder="Ba mẹ muốn tìm đồ gì cho bé yêu?">
+            <button type="submit" class="absolute right-4 top-3 text-pink-400 hover:text-pink-600 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></button>
+        </form>
+
+        <div class="flex items-center space-x-6">
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="text-gray-500 hover:text-red-500 flex flex-col items-center transition">
+                    <i class="fa-solid fa-right-from-bracket text-xl mb-1"></i>
+                    <span class="text-xs font-semibold">Đăng xuất</span>
+                </button>
+            </form>
+
+            <a th:href="@{/cart}" class="text-gray-500 hover:text-pink-600 flex flex-col items-center transition relative">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-2xl mb-1"></i>
+                    <span class="absolute -top-1 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow border border-white">Giỏ</span>
+                </div>
+                <span class="text-xs font-semibold">Giỏ hàng</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ul class="flex justify-center space-x-8 font-bold text-gray-600 py-3 text-sm uppercase tracking-wider overflow-x-auto">
+            <li>
+                <a th:href="@{/}" class="text-pink-600 border-b-2 border-pink-600 pb-1 whitespace-nowrap">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại mua sắm
+                </a>
+            </li>
+            <li th:each="cat : ${menuCategories}">
+                <a th:href="@{/category/{id}(id=${cat.id})}" class="hover:text-pink-500 transition whitespace-nowrap" th:text="${cat.name}">Danh mục</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="flex-grow bg-pink-50 py-12">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-pink-100">
+            <div class="bg-gradient-to-r from-pink-400 to-rose-400 p-10 text-center text-white">
+                <div class="w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center text-pink-500 text-4xl mb-4 shadow-lg">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h2 class="text-2xl font-black uppercase tracking-tight" th:text="${user.fullName}">Tên Người Dùng</h2>
+                <p class="mt-1 text-pink-100 italic" th:text="'@' + ${user.username}"></p>
+            </div>
+
+            <div class="p-8">
+                <div class="bg-pink-50 border-2 border-pink-100 rounded-3xl p-6 mb-8 flex items-center justify-between shadow-inner">
+                    <div>
+                        <h3 class="text-pink-800 font-bold mb-1 uppercase text-[10px] tracking-widest">Hạng Thành Viên</h3>
+                        <div class="text-3xl font-black text-pink-600" th:text="${user.membershipTier}">MEMBER</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] text-pink-500 font-bold uppercase tracking-widest">Quyền lợi giảm</div>
+                        <div class="text-4xl font-black text-rose-500" th:text="${discount} + '%'">0%</div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="font-bold text-gray-800 text-lg border-b border-pink-100 pb-2">Thông tin cá nhân</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="text-gray-400 text-xs font-bold uppercase">Email liên hệ</label>
+                            <p class="font-bold text-gray-700 mt-1" th:text="${user.email}"></p>
+                        </div>
+                        <div>
+                            <label class="text-gray-400 text-xs font-bold uppercase">Số điện thoại</label>
+                            <p class="font-bold text-gray-700 mt-1" th:text="${user.phone}"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN MỚI: LỊCH SỬ ĐƠN HÀNG -->
+                <div class="mt-10 space-y-4">
+                    <h3 class="font-bold text-gray-800 text-lg border-b border-pink-100 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-box-open text-pink-500"></i> Lịch sử đơn hàng của bạn
+                    </h3>
+                    
+                    <!-- Nếu chưa có đơn hàng nào -->
+                    <div th:if="${#lists.isEmpty(orders)}" class="text-center py-8 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        <p class="text-gray-500">Bạn chưa có đơn hàng nào.</p>
+                        <a th:href="@{/}" class="text-pink-500 font-bold hover:underline mt-2 inline-block">Mua sắm ngay</a>
+                    </div>
+
+                    <!-- Bảng hiển thị danh sách đơn hàng -->
+                    <div th:unless="${#lists.isEmpty(orders)}" class="overflow-x-auto rounded-xl border border-pink-100 shadow-sm">
+                        <table class="w-full text-sm text-left text-gray-600">
+                            <thead class="text-xs text-gray-700 uppercase bg-pink-50">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">Mã đơn</th>
+                                    <th scope="col" class="px-4 py-3">Ngày đặt</th>
+                                    <th scope="col" class="px-4 py-3 min-w-[250px]">Sản phẩm</th>
+                                    <th scope="col" class="px-4 py-3">Tổng tiền</th>
+                                    <th scope="col" class="px-4 py-3">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="order : ${orders}" class="bg-white border-b border-pink-50 hover:bg-pink-50 transition">
+                                    <td class="px-5 py-5">
+                                        <a th:href="@{/order/{id}(id=${order.id})}" class="font-bold text-pink-600 hover:text-pink-800 hover:underline" th:text="'#' + ${order.id}">#123</a>
+                                        <a th:href="@{/order/{id}(id=${order.id})}" class="block mt-1 text-[10px] text-gray-400 hover:text-pink-500"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+                                    </td>
+                                    <td class="px-4 py-4" th:text="${order.createdAt != null ? #temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm') : ''}"></td>
+                                    <td class="px-4 py-4">
+                                        <ul class="space-y-3">
+                                            <li th:each="detail : ${order.orderDetails}" class="flex items-center gap-3">
+                                                <img th:src="${detail.product.image != null ? detail.product.image : 'https://via.placeholder.com/40'}" class="w-12 h-12 object-cover rounded-md border border-gray-200 shadow-sm" alt="Product">
+                                                <div class="text-xs">
+                                                    <div class="font-bold text-gray-800 line-clamp-1" th:text="${detail.product.name}">Tên SP</div>
+                                                    <div class="text-gray-500 mt-0.5">SL: <span class="font-bold text-gray-700" th:text="${detail.quantity}">1</span> <span class="mx-1">•</span> <span class="text-pink-600 font-semibold" th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</span></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    <td class="px-4 py-4 font-bold text-pink-600" th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex flex-col gap-2 items-start">
+                                            <div>
+                                                <span th:if="${order.status == 'PENDING'}" class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2.5 py-1 rounded-full border border-yellow-200">Đang xử lý</span>
+                                                <span th:if="${order.status == 'DELIVERED'}" class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-1 rounded-full border border-green-200">Đã giao</span>
+                                                <span th:if="${order.status == 'CANCELLED'}" class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-full border border-red-200">Đã hủy</span>
+                                                <span th:unless="${order.status == 'PENDING' or order.status == 'DELIVERED' or order.status == 'CANCELLED'}" class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full border border-blue-200" th:text="${order.status}">Khác</span>
+                                            </div>
+                                            <!-- Nút Hủy đơn hàng chỉ hiện khi trạng thái là PENDING -->
+                                            <button th:if="${order.status == 'PENDING'}" type="button" th:onclick="'openCancelModal(' + ${order.id} + ')'" 
+                                                    class="bg-red-500 hover:bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm transition mt-1">
+                                                <i class="fa-solid fa-xmark mr-1"></i> Hủy Đơn
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- KẾT THÚC: LỊCH SỬ ĐƠN HÀNG -->
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal Hủy Đơn Hàng (Ẩn mặc định) -->
+<div id="cancelModal" class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 flex items-center justify-center transition-opacity duration-300 opacity-0">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-md mx-4 relative transform transition-all duration-300 scale-95" id="cancelModalContent">
+        <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
+            <h3 class="text-lg font-bold text-red-600 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Xác nhận hủy đơn</h3>
+            <button type="button" onclick="closeCancelModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none transition">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        <form th:action="@{/order/cancel}" method="post">
+            <input type="hidden" name="orderId" id="cancelOrderId" value="">
+            <div class="mb-5">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Vui lòng cho KidClothing biết lý do bạn hủy đơn nhé (*)</label>
+                <textarea name="cancelReason" rows="3" required 
+                          class="w-full border-2 border-gray-200 rounded-xl p-3 focus:outline-none focus:border-red-400 focus:ring-0 resize-none text-sm text-gray-700 transition" 
+                          placeholder="Ví dụ: Đổi ý không mua nữa, Muốn cập nhật lại địa chỉ giao hàng..."></textarea>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeCancelModal()" class="px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition text-sm">Thoát</button>
+                <button type="submit" class="px-5 py-2.5 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition text-sm shadow-sm">Xác nhận hủy</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Hàm chuyển đổi giữa các Tab (Tài khoản / Đơn hàng)
+    function switchTab(tab) {
+        document.getElementById('tab-account').classList.add('hidden');
+        document.getElementById('tab-orders').classList.add('hidden');
+        
+        document.getElementById('btn-account').className = "w-full text-left px-5 py-3.5 rounded-2xl font-bold transition flex items-center gap-3 text-gray-600 hover:bg-pink-50 hover:text-pink-600";
+        document.getElementById('btn-orders').className = "w-full text-left px-5 py-3.5 rounded-2xl font-bold transition flex items-center gap-3 text-gray-600 hover:bg-pink-50 hover:text-pink-600";
+        
+        if (tab === 'account') {
+            document.getElementById('tab-account').classList.remove('hidden');
+            document.getElementById('btn-account').className = "w-full text-left px-5 py-3.5 rounded-2xl font-bold transition flex items-center gap-3 bg-pink-50 text-pink-600 shadow-sm";
+        } else if (tab === 'orders') {
+            document.getElementById('tab-orders').classList.remove('hidden');
+            document.getElementById('btn-orders').className = "w-full text-left px-5 py-3.5 rounded-2xl font-bold transition flex items-center gap-3 bg-pink-50 text-pink-600 shadow-sm";
+        }
+    }
+
+    function openCancelModal(orderId) {
+        document.getElementById('cancelOrderId').value = orderId;
+        const modal = document.getElementById('cancelModal');
+        modal.classList.remove('hidden');
+        // Cho animation một nhịp delay nhỏ để kích hoạt hiệu ứng scale mượt mà
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            document.getElementById('cancelModalContent').classList.remove('scale-95');
+            document.getElementById('cancelModalContent').classList.add('scale-100');
+        }, 10);
+    }
+
+    function closeCancelModal() {
+        const modal = document.getElementById('cancelModal');
+        modal.classList.add('opacity-0');
+        document.getElementById('cancelModalContent').classList.remove('scale-100');
+        document.getElementById('cancelModalContent').classList.add('scale-95');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300); // Chờ hiệu ứng mờ dần kết thúc
+    }
+</script>
+
+<div th:replace="~{user/fragments :: footer}"></div>
+
+</body>
+</html>

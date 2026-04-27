@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer" class="bg-white border-t-4 border-pink-500 pt-12 pb-6 mt-auto font-sans text-gray-600 text-sm w-full shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+
+            <div class="space-y-3">
+                <a th:href="@{/}" class="text-3xl font-extrabold text-pink-600 flex items-center gap-2 mb-4 hover:text-pink-700 transition">
+                    <i class="fa-solid fa-face-smile-wink text-pink-500"></i> KidClothing
+                </a>
+                <p class="font-bold text-gray-800 text-base">Công Ty Cổ Phần KidClothing</p>
+                <p>Thành viên của Tập đoàn VLU Group</p>
+                <p><strong>Email:</strong> cskh@kidclothing.com</p>
+                <p><strong>Điện thoại:</strong> <span class="text-pink-600 font-bold">1800 6609</span></p>
+                <p><strong>Địa chỉ:</strong> Trường Đại học Văn Lang, Cơ sở 3, Phường 5, Gò Vấp, TP.HCM</p>
+                <div class="mt-4 bg-pink-50 inline-block px-4 py-2 rounded-full border border-pink-100">
+                    <p class="font-bold text-gray-800">Mua hàng & CSKH: <span class="text-pink-600 text-lg">1800 6609</span></p>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Về KidClothing</h4>
+                <ul class="space-y-2 mb-8 font-medium">
+                    <li><a href="#" class="hover:text-pink-600 transition">Giới thiệu về KidClothing</a></li>
+                    <li><a href="#" class="hover:text-pink-600 transition">Tuyển dụng Khối Cửa Hàng</a></li>
+                    <li><a href="#" class="hover:text-pink-600 transition">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="hover:text-pink-600 transition">Điều khoản chung</a></li>
+                </ul>
+
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Hỗ Trợ Khách Hàng</h4>
+                <ul class="space-y-2 font-medium">
+                    <li><a href="#" class="hover:text-pink-600 transition">Tra cứu hóa đơn Online</a></li>
+                    <li><a href="#" class="hover:text-pink-600 transition">Chính sách Giao nhận</a></li>
+                    <li><a href="#" class="hover:text-pink-600 transition">Chính sách đổi trả, bảo hành</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Chấp Nhận Thanh Toán</h4>
+                <div class="flex flex-wrap gap-3 mb-8 text-4xl">
+                    <i class="fa-brands fa-cc-visa text-blue-800 shadow-sm bg-white rounded"></i>
+                    <i class="fa-brands fa-cc-mastercard text-red-600 shadow-sm bg-white rounded"></i>
+                    <i class="fa-brands fa-cc-paypal text-blue-500 shadow-sm bg-white rounded"></i>
+                    <div class="bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-black px-2 rounded flex items-center justify-center h-9">ATM</div>
+                    <div class="bg-pink-50 text-pink-600 border border-pink-200 text-[10px] font-black px-2 rounded flex items-center justify-center h-9">MOMO</div>
+                    <div class="bg-blue-50 text-blue-500 border border-blue-200 text-[10px] font-black px-2 rounded flex items-center justify-center h-9">ZaloPay</div>
+                </div>
+
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Đối Tác Vận Chuyển</h4>
+                <div class="flex flex-wrap gap-3 text-2xl">
+                    <div class="bg-green-50 text-green-700 border border-green-200 text-xs font-bold px-3 py-1.5 rounded flex items-center justify-center">GrabExpress</div>
+                    <div class="bg-orange-50 text-orange-600 border border-orange-200 text-xs font-bold px-3 py-1.5 rounded flex items-center justify-center">Ahamove</div>
+                    <div class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded flex items-center justify-center">GHN</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Kết Nối Với KidClothing</h4>
+                <div class="flex gap-4 mb-8">
+                    <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition text-lg shadow-md"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="bg-blue-400 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition text-lg shadow-md"><i class="fa-comment-dots fa-solid"></i></a>
+                    <a href="#" class="bg-red-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-700 transition text-lg shadow-md"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 text-white w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80 transition text-lg shadow-md"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+
+                <h4 class="font-bold text-gray-900 mb-4 uppercase tracking-wider">Tải Ứng Dụng Ngay</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="#" class="bg-gray-900 text-white px-4 py-2 rounded-xl flex items-center gap-3 hover:bg-black transition w-44 shadow-md">
+                        <i class="fa-brands fa-apple text-3xl"></i>
+                        <div class="text-left leading-tight">
+                            <div class="text-[10px] text-gray-300">Download on the</div>
+                            <div class="font-bold text-sm">App Store</div>
+                        </div>
+                    </a>
+                    <a href="#" class="bg-gray-900 text-white px-4 py-2 rounded-xl flex items-center gap-3 hover:bg-black transition w-44 shadow-md">
+                        <i class="fa-brands fa-google-play text-2xl"></i>
+                        <div class="text-left leading-tight">
+                            <div class="text-[10px] text-gray-300">GET IT ON</div>
+                            <div class="font-bold text-sm">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+            <p class="font-medium">&copy; 2026 Đồ án Lập trình Java Nâng cao - Đại học Văn Lang. Tất cả các quyền được bảo lưu.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Da_thong_bao_Bo_Cong_Thuong.svg/1200px-Da_thong_bao_Bo_Cong_Thuong.svg.png" class="h-10 opacity-80 hover:opacity-100 transition" alt="Bộ Công Thương">
+            </div>
+        </div>
+    </div>
+
+    <!-- NÚT BACK TO TOP (Đã đẩy cao lên để nhường chỗ cho Chatbot) -->
+    <button id="backToTopBtn" onclick="scrollToTop()" title="Lên đầu trang" 
+            class="fixed bottom-24 right-8 bg-pink-500 hover:bg-pink-600 text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none z-40 transform hover:-translate-y-2 border-2 border-white">
+        <i class="fa-solid fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- BONG BÓNG CHATBOT -->
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+        <!-- Cửa sổ Chat (Mặc định ẩn) -->
+        <div id="chatWindow" class="hidden bg-white w-80 rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-4 transform transition-all duration-300 origin-bottom-right">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-pink-400 to-rose-400 p-4 text-white flex justify-between items-center shadow-md">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white text-pink-500 rounded-full flex items-center justify-center font-black"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-tight">Trợ lý KidClothing</h4>
+                        <p class="text-[10px] text-pink-100 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse"></span> Đang trực tuyến</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white hover:text-gray-200 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <!-- Khu vực nội dung chat -->
+            <div id="chatContent" class="h-72 p-4 overflow-y-auto bg-gray-50 space-y-4 text-sm">
+                <div class="flex gap-2">
+                    <div class="w-6 h-6 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center flex-shrink-0 text-xs"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-600">
+                        Dạ chào ba mẹ! Em là trợ lý ảo của KidClothing. Ba mẹ muốn tra cứu mã đơn hàng hay tìm sản phẩm gì ạ?
+                        
+                        <div class="mt-3 border-t border-gray-100 pt-3 space-y-2">
+                            <span class="text-[10px] font-bold text-pink-500 uppercase tracking-wider">Gợi ý cho ba mẹ:</span>
+                            <button type="button" onclick="sendSuggestedMessage('Tìm quần áo bé trai')" class="block w-full text-left text-xs bg-pink-50 hover:bg-pink-100 text-pink-700 font-medium border border-pink-200 py-2 px-3 rounded-xl transition"><i class="fa-solid fa-magnifying-glass mr-1.5 text-pink-400"></i> Tìm quần áo bé trai</button>
+                            <button type="button" onclick="sendSuggestedMessage('Kiểm tra đơn hàng 1')" class="block w-full text-left text-xs bg-pink-50 hover:bg-pink-100 text-pink-700 font-medium border border-pink-200 py-2 px-3 rounded-xl transition"><i class="fa-solid fa-box mr-1.5 text-pink-400"></i> Kiểm tra đơn hàng mẫu</button>
+                            <button type="button" onclick="sendSuggestedMessage('Có bán đầm bé gái không?')" class="block w-full text-left text-xs bg-pink-50 hover:bg-pink-100 text-pink-700 font-medium border border-pink-200 py-2 px-3 rounded-xl transition"><i class="fa-solid fa-shirt mr-1.5 text-pink-400"></i> Có bán đầm bé gái không?</button>
+                            <button type="button" onclick="sendSuggestedMessage('Cách lấy mã giảm giá?')" class="block w-full text-left text-xs bg-pink-50 hover:bg-pink-100 text-pink-700 font-medium border border-pink-200 py-2 px-3 rounded-xl transition"><i class="fa-solid fa-ticket mr-1.5 text-pink-400"></i> Cách lấy mã giảm giá?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Khu vực gõ phím -->
+            <form id="chatForm" onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-gray-100 flex gap-2">
+                <input type="text" id="chatInput" required autocomplete="off" placeholder="Nhập câu hỏi..." class="flex-grow bg-gray-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-200 transition">
+                <button type="submit" class="bg-pink-500 hover:bg-pink-600 text-white w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition shadow-sm"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+        
+        <!-- Nút bấm mở chat -->
+        <button onclick="toggleChat()" id="chatFab" class="bg-pink-500 hover:bg-pink-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 border-2 border-white relative z-50">
+            <i class="fa-solid fa-message text-2xl"></i>
+            <!-- Dấu chấm đỏ thông báo (Ping) -->
+            <span class="absolute top-0 right-0 flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 border border-white"></span>
+            </span>
+        </button>
+    </div>
+
+    <script>
+        // Bắt sự kiện cuộn chuột để hiện/ẩn nút
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 300) { // Khi cuộn quá 300px thì hiện nút
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+                btn.classList.add('opacity-100');
+            } else {
+                btn.classList.remove('opacity-100');
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // Hàm cuộn mượt lên đầu trang
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // --- LOGIC XỬ LÝ CHATBOT ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('hidden');
+            if (!chatWindow.classList.contains('hidden')) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        // --- HÀM GỬI TIN NHẮN TỪ NÚT GỢI Ý ---
+        function sendSuggestedMessage(text) {
+            document.getElementById('chatInput').value = text;
+            // Tạo một sự kiện giả để kích hoạt hàm sendChatMessage có sẵn
+            const fakeEvent = { preventDefault: () => {} };
+            sendChatMessage(fakeEvent);
+        }
+
+        function sendChatMessage(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chatInput');
+            const contentEl = document.getElementById('chatContent');
+            const message = inputEl.value.trim();
+            if (!message) return;
+
+            // 1. Thêm tin nhắn của User lên màn hình
+            contentEl.innerHTML += `
+                <div class="flex gap-2 justify-end">
+                    <div class="bg-pink-500 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-gray-100">${message}</div>
+                </div>`;
+            inputEl.value = '';
+            contentEl.scrollTop = contentEl.scrollHeight; // Cuộn xuống dưới cùng
+
+            // Hiện icon typing...
+            const typingId = 'typing-' + Date.now();
+            contentEl.innerHTML += `
+                <div id="${typingId}" class="flex gap-2">
+                    <div class="w-6 h-6 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center flex-shrink-0 text-xs"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bg-white px-4 py-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-400 italic text-xs">Đang nhập...</div>
+                </div>`;
+            contentEl.scrollTop = contentEl.scrollHeight;
+
+            // 2. Gửi request xuống Backend
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById(typingId).remove(); // Xóa icon typing
+                // Thêm tin nhắn trả lời của Bot
+                contentEl.innerHTML += `
+                <div class="flex gap-2">
+                    <div class="w-6 h-6 rounded-full bg-pink-100 text-pink-500 flex items-center justify-center flex-shrink-0 text-xs"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-600">${data.reply}</div>
+                </div>`;
+                contentEl.scrollTop = contentEl.scrollHeight;
+            }).catch(err => document.getElementById(typingId).remove());
+        }
+    </script>
+</footer>
+
+</body>
+</html>

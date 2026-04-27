@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi Tiết Đơn Hàng - Admin KidClothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+<div class="flex min-h-screen">
+    <div th:replace="~{admin/fragments :: sidebar('orders')}"></div>
+
+    <main class="flex-1 p-10 bg-gray-100 overflow-y-auto h-screen">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-6">
+                <a th:href="@{/admin/orders}" class="text-gray-500 hover:text-pink-600 font-semibold transition flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại
+                </a>
+                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> In Đơn Hàng
+                </button>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100" id="printableArea">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-6 mb-6">
+                    <div>
+                        <h2 class="text-3xl font-black text-gray-800 uppercase tracking-tight">Đơn Hàng <span class="text-pink-600" th:text="'#' + ${order.id}"></span></h2>
+                        <p class="text-gray-500 mt-1" th:text="'Ngày đặt: ' + (${order.createdAt != null ? #temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm') : ''})"></p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-gray-400 uppercase mb-1">Trạng Thái</p>
+                        <span th:if="${order.status == 'PENDING'}" class="bg-yellow-100 text-yellow-800 font-bold px-4 py-1.5 rounded-lg border border-yellow-200">Đang xử lý</span>
+                        <span th:if="${order.status == 'DELIVERED'}" class="bg-green-100 text-green-800 font-bold px-4 py-1.5 rounded-lg border border-green-200">Đã giao</span>
+                        <span th:if="${order.status == 'CANCELLED'}" class="bg-red-100 text-red-800 font-bold px-4 py-1.5 rounded-lg border border-red-200">Đã hủy</span>
+                        <span th:if="${order.status == 'PAID'}" class="bg-blue-100 text-blue-800 font-bold px-4 py-1.5 rounded-lg border border-blue-200">Đã thanh toán</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                        <h3 class="font-bold text-gray-700 uppercase border-b border-gray-200 pb-2 mb-3 text-sm"><i class="fa-solid fa-user text-pink-500 mr-2"></i>Thông tin Khách Hàng</h3>
+                        <p class="text-sm text-gray-600 mb-1"><span class="font-semibold w-24 inline-block">Họ và tên:</span> <span th:text="${order.customerName}"></span></p>
+                        <p class="text-sm text-gray-600 mb-1"><span class="font-semibold w-24 inline-block">Điện thoại:</span> <span th:text="${order.customerPhone}"></span></p>
+                        <p class="text-sm text-gray-600 mb-1"><span class="font-semibold w-24 inline-block">Email:</span> <span th:text="${order.customerEmail}"></span></p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                        <h3 class="font-bold text-gray-700 uppercase border-b border-gray-200 pb-2 mb-3 text-sm"><i class="fa-solid fa-truck text-pink-500 mr-2"></i>Giao Hàng & Thanh Toán</h3>
+                        <p class="text-sm text-gray-600 mb-1"><span class="font-semibold w-28 inline-block">Thanh toán:</span> <span th:text="${order.paymentMethod}"></span></p>
+                        <p class="text-sm text-gray-600 mb-1 flex"><span class="font-semibold w-28 inline-block flex-shrink-0">Địa chỉ:</span> <span th:text="${order.customerAddress}"></span></p>
+                    </div>
+                </div>
+                
+                <div th:if="${order.status == 'CANCELLED' and order.cancelReason != null}" class="mb-8 bg-red-50 p-4 rounded-xl border border-red-200">
+                    <p class="text-sm text-red-700"><span class="font-bold uppercase"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Lý do hủy:</span> <span th:text="${order.cancelReason}"></span></p>
+                </div>
+
+                <h3 class="font-bold text-gray-800 text-lg mb-4"><i class="fa-solid fa-list-ul text-pink-500 mr-2"></i>Chi tiết Sản Phẩm</h3>
+                <table class="w-full text-left border-collapse mb-8">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600 text-xs uppercase font-bold">
+                            <th class="px-4 py-3 rounded-tl-lg">Sản phẩm</th>
+                            <th class="px-4 py-3 text-center">Số lượng</th>
+                            <th class="px-4 py-3 text-right">Đơn giá</th>
+                            <th class="px-4 py-3 text-right rounded-tr-lg">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="detail : ${order.orderDetails}" class="border-b border-gray-100">
+                            <td class="px-4 py-4 flex items-center gap-4">
+                                <img th:if="${detail.product.image}" th:src="${detail.product.image}" class="w-12 h-12 rounded object-cover border border-gray-200">
+                                <span class="font-semibold text-gray-800 text-sm" th:text="${detail.product.name}"></span>
+                            </td>
+                            <td class="px-4 py-4 text-center font-medium text-gray-700" th:text="${detail.quantity}"></td>
+                            <td class="px-4 py-4 text-right text-gray-600 text-sm" th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                            <td class="px-4 py-4 text-right font-bold text-pink-600" th:text="${#numbers.formatDecimal(detail.price * detail.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="flex justify-end">
+                    <div class="w-full md:w-1/2 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-500 font-medium">Tạm tính:</span>
+                            <span class="text-gray-800 font-bold" th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-gray-500 font-medium">Phí vận chuyển:</span>
+                            <span class="text-gray-800 font-bold">0 đ</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+                            <span class="text-gray-800 font-black uppercase text-lg">Tổng cộng:</span>
+                            <span class="text-rose-600 font-black text-2xl" th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    @media print {
+        body * { visibility: hidden; }
+        #printableArea, #printableArea * { visibility: visible; }
+        #printableArea { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi Tiết Đơn Hàng - KidClothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 flex flex-col min-h-screen m-0 p-0">
+
+<header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <a th:href="@{/profile}" class="text-gray-500 hover:text-pink-600 font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Trở về Hồ sơ
+        </a>
+        <a th:href="@{/}" class="text-2xl font-extrabold text-pink-600 flex items-center gap-2">
+            <i class="fa-solid fa-face-smile-wink"></i> KidClothing
+        </a>
+    </div>
+</header>
+
+<main class="flex-grow max-w-4xl mx-auto px-4 py-10 w-full">
+    <div class="bg-white rounded-3xl shadow-xl border border-pink-100 overflow-hidden">
+        <div class="bg-pink-50 p-6 border-b border-pink-100 flex justify-between items-center">
+            <div>
+                <h2 class="text-xl font-black text-gray-800 uppercase">Chi Tiết Đơn Hàng <span class="text-pink-600" th:text="'#' + ${order.id}"></span></h2>
+                <p class="text-sm text-gray-500 mt-1" th:text="'Ngày đặt: ' + (${order.createdAt != null ? #temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm') : ''})"></p>
+            </div>
+            <div>
+                <span th:if="${order.status == 'PENDING'}" class="bg-yellow-100 text-yellow-800 text-sm font-bold px-3 py-1.5 rounded-full border border-yellow-200">Đang xử lý</span>
+                <span th:if="${order.status == 'DELIVERED'}" class="bg-green-100 text-green-800 text-sm font-bold px-3 py-1.5 rounded-full border border-green-200">Đã giao</span>
+                <span th:if="${order.status == 'CANCELLED'}" class="bg-red-100 text-red-800 text-sm font-bold px-3 py-1.5 rounded-full border border-red-200">Đã hủy</span>
+                <span th:if="${order.status == 'PAID'}" class="bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1.5 rounded-full border border-blue-200">Đã thanh toán</span>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- Thông tin nhận hàng -->
+            <h3 class="font-bold text-gray-800 text-lg mb-4 border-b border-gray-100 pb-2"><i class="fa-solid fa-location-dot text-pink-500 mr-2"></i>Thông tin người nhận</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Họ và tên</p>
+                    <p class="font-bold text-gray-800" th:text="${order.customerName}"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Số điện thoại</p>
+                    <p class="font-bold text-gray-800" th:text="${order.customerPhone}"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Email</p>
+                    <p class="font-bold text-gray-800" th:text="${order.customerEmail}"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Phương thức thanh toán</p>
+                    <p class="font-bold text-gray-800" th:text="${order.paymentMethod == 'COD' ? 'Thanh toán khi nhận hàng (COD)' : 'Chuyển khoản ngân hàng'}"></p>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">Địa chỉ giao hàng</p>
+                    <p class="font-bold text-gray-800" th:text="${order.customerAddress}"></p>
+                </div>
+                <div class="md:col-span-2" th:if="${order.status == 'CANCELLED' and order.cancelReason != null}">
+                    <div class="bg-red-50 p-3 rounded-xl border border-red-100 text-sm">
+                        <span class="font-bold text-red-600"><i class="fa-solid fa-circle-info mr-1"></i>Lý do hủy đơn:</span>
+                        <span class="text-red-700 ml-1" th:text="${order.cancelReason}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách sản phẩm -->
+            <h3 class="font-bold text-gray-800 text-lg mb-4 border-b border-gray-100 pb-2"><i class="fa-solid fa-box-open text-pink-500 mr-2"></i>Sản phẩm đã đặt</h3>
+            <div class="space-y-4 mb-8">
+                <div th:each="detail : ${order.orderDetails}" class="flex items-center bg-white p-3 rounded-2xl border border-gray-100 shadow-sm">
+                    <img th:if="${detail.product.image}" th:src="${detail.product.image}" class="w-20 h-20 object-cover rounded-xl mr-4 border border-gray-50">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-800" th:text="${detail.product.name}">Tên SP</h4>
+                        <div class="text-sm text-gray-500 mt-1">
+                            Số lượng: <span class="font-bold text-gray-700" th:text="${detail.quantity}">1</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-pink-600 font-bold" th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></p>
+                        <p class="text-xs text-gray-400 mt-1" th:text="'Tổng: ' + ${#numbers.formatDecimal(detail.price * detail.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tổng tiền -->
+            <div class="bg-pink-50 p-5 rounded-2xl border border-pink-100 flex justify-between items-center">
+                <span class="font-bold text-gray-600 uppercase">Tổng Thanh Toán:</span>
+                <span class="text-3xl font-black text-rose-600" th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+            </div>
+            
+            <!-- Hủy đơn hàng -->
+            <div class="mt-6 text-right" th:if="${order.status == 'PENDING'}">
+                 <form th:action="@{/order/cancel}" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');" class="inline-block">
+                      <input type="hidden" name="orderId" th:value="${order.id}">
+                      <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-sm transition">
+                           <i class="fa-solid fa-xmark mr-1"></i> Hủy Đơn Hàng
+                      </button>
+                 </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-white border-t border-gray-200 py-6 mt-auto text-center text-sm text-gray-500">
+    <p>&copy; 2026 KidClothing. Tất cả các quyền được bảo lưu.</p>
+</footer>
+
+</body>
+</html>

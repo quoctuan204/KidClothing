@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản Lý Đơn Hàng - Admin KidClothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+<div class="flex min-h-screen">
+    <!-- Nhúng thanh Sidebar bên trái -->
+    <div th:replace="~{admin/fragments :: sidebar('orders')}"></div>
+
+    <main class="flex-1 p-10 bg-gray-100 overflow-y-auto h-screen">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b pb-4 gap-4">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800 uppercase tracking-tight">
+                        <i class="fa-solid fa-clipboard-list mr-2 text-pink-600"></i> Quản Lý Đơn Hàng
+                    </h2>
+                    <span class="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-bold text-gray-600" th:text="'Tổng số: ' + ${totalItems} + ' đơn'"></span>
+                </div>
+                
+            <!-- Form Tìm Kiếm -->
+            <form th:action="@{/admin/orders}" method="get" class="flex w-full md:w-auto shadow-sm rounded-lg overflow-hidden">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Nhập Mã đơn hoặc SĐT..." 
+                       class="border border-gray-300 border-r-0 px-4 py-2 text-sm focus:outline-none focus:border-pink-500 min-w-[250px] text-gray-700 font-medium">
+                <button type="submit" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 transition">
+                    <i class="fa-solid fa-magnifying-glass"></i> Tìm
+                </button>
+            </form>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-100 border-b border-gray-200">
+                        <tr>
+                            <th scope="col" class="px-6 py-4">Mã Đơn</th>
+                            <th scope="col" class="px-6 py-4">Khách Hàng</th>
+                            <th scope="col" class="px-6 py-4">Thông tin Liên Hệ</th>
+                            <th scope="col" class="px-6 py-4">Ngày Đặt</th>
+                            <th scope="col" class="px-6 py-4 min-w-[250px]">Sản Phẩm</th>
+                            <th scope="col" class="px-6 py-4">Tổng Tiền</th>
+                            <th scope="col" class="px-6 py-4">Trạng Thái & Cập Nhật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(orders)}">
+                            <td colspan="7" class="px-6 py-8 text-center text-gray-500">Chưa có đơn hàng nào trong hệ thống.</td>
+                        </tr>
+                        <tr th:each="order : ${orders}" class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="px-6 py-4">
+                                <a th:href="@{/admin/orders/{id}(id=${order.id})}" class="font-bold text-pink-600 hover:text-pink-800 hover:underline" th:text="'#' + ${order.id}"></a>
+                                <a th:href="@{/admin/orders/{id}(id=${order.id})}" class="block mt-1 text-[10px] text-gray-400 hover:text-pink-500"><i class="fa-solid fa-eye"></i> Xem chi tiết</a>
+                            </td>
+                            <td class="px-6 py-4 font-semibold text-pink-600" th:text="${order.customerName}"></td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-phone text-xs text-gray-400"></i> <span th:text="${order.customerPhone}"></span></div>
+                                <div class="flex items-center gap-1 mt-1 text-gray-500 text-xs"><i class="fa-solid fa-envelope text-gray-400"></i> <span th:text="${order.customerEmail}"></span></div>
+                            </td>
+                            <td class="px-6 py-4" th:text="${order.createdAt != null ? #temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm') : ''}"></td>
+                            <td class="px-6 py-4">
+                                <ul class="space-y-3">
+                                    <li th:each="detail : ${order.orderDetails}" class="flex items-center gap-3">
+                                        <img th:src="${detail.product.image != null ? detail.product.image : 'https://via.placeholder.com/40'}" class="w-12 h-12 object-cover rounded-md border border-gray-200 shadow-sm" alt="Product">
+                                        <div class="text-xs">
+                                            <div class="font-bold text-gray-800 line-clamp-1" th:text="${detail.product.name}">Tên SP</div>
+                                            <div class="text-gray-500 mt-0.5">SL: <span class="font-bold text-gray-700" th:text="${detail.quantity}">1</span> <span class="mx-1">•</span> <span class="text-pink-600 font-semibold" th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</span></div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td class="px-6 py-4 font-bold text-red-500" th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                            <td class="px-6 py-4">
+                                <!-- Form cập nhật trạng thái -->
+                                <form th:action="@{/admin/orders/update-status}" method="post" class="flex items-center gap-2">
+                                    <input type="hidden" name="orderId" th:value="${order.id}">
+                                    <select name="status" 
+                                            class="border rounded-lg px-3 py-1.5 outline-none focus:border-pink-500 text-xs font-bold transition"
+                                            th:classappend="${order.status == 'PENDING' ? 'bg-yellow-50 text-yellow-700 border-yellow-200' : (order.status == 'DELIVERED' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200')}">
+                                        <option value="PENDING" th:selected="${order.status == 'PENDING'}" class="bg-white text-gray-800">Đang xử lý</option>
+                                        <option value="DELIVERED" th:selected="${order.status == 'DELIVERED'}" class="bg-white text-gray-800">Đã giao</option>
+                                        <option value="CANCELLED" th:selected="${order.status == 'CANCELLED'}" class="bg-white text-gray-800">Đã hủy</option>
+                                    </select>
+                                    <button type="submit" class="bg-gray-800 hover:bg-black text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
+                                        Lưu
+                                    </button>
+                                </form>
+                                
+                                <!-- Hiển thị lý do hủy nếu có -->
+                                <div th:if="${order.status == 'CANCELLED' and order.cancelReason != null and !order.cancelReason.isEmpty()}" class="mt-2 text-[11px] text-red-600 bg-red-50 p-2 rounded border border-red-100 leading-tight">
+                                    <span class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i>Lý do hủy:</span> <span th:text="${order.cancelReason}"></span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Khu vực Phân trang (Chỉ hiển thị khi có nhiều hơn 1 trang) -->
+            <div th:if="${totalPages > 1}" class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-4 sm:px-6 mt-4">
+                <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            Trang <span class="font-bold text-pink-600" th:text="${currentPage}"></span> / <span class="font-bold" th:text="${totalPages}"></span>
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+                            <!-- Nút Prev -->
+                            <a th:href="@{/admin/orders(page=${currentPage - 1}, keyword=${keyword})}" th:classappend="${currentPage == 1 ? 'pointer-events-none opacity-50' : ''}" class="relative inline-flex items-center rounded-l-md px-3 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 transition">
+                                <i class="fa-solid fa-chevron-left h-4 w-4"></i>
+                            </a>
+                            
+                            <!-- Các số trang -->
+                            <a th:each="i : ${#numbers.sequence(1, totalPages)}" th:href="@{/admin/orders(page=${i}, keyword=${keyword})}" th:text="${i}" 
+                               th:class="${currentPage == i ? 'relative z-10 inline-flex items-center bg-pink-600 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600' : 'relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 transition'}">
+                            </a>
+
+                            <!-- Nút Next -->
+                            <a th:href="@{/admin/orders(page=${currentPage + 1}, keyword=${keyword})}" th:classappend="${currentPage == totalPages ? 'pointer-events-none opacity-50' : ''}" class="relative inline-flex items-center rounded-r-md px-3 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 transition">
+                                <i class="fa-solid fa-chevron-right h-4 w-4"></i>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
